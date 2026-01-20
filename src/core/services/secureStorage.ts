@@ -1,13 +1,18 @@
 import * as SecureStore from 'expo-secure-store';
 
-export const save = async (key: string, value: string) => {
+export async function save(key: string, value: string) {
   await SecureStore.setItemAsync(key, value);
-};
+}
 
-export const getValueFor = async (key: string) => {
-  return await SecureStore.getItemAsync(key);
-};
+export async function getValueFor(key: string) {
+  let result = await SecureStore.getItemAsync(key);
+  if (result) {
+    return result;
+  } else {
+    return null;
+  }
+}
 
-export const deleteValue = async (key: string) => {
+export async function deleteItem(key: string) {
   await SecureStore.deleteItemAsync(key);
-};
+}
